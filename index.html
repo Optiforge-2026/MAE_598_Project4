@@ -1246,6 +1246,88 @@
                 <li><strong>Critical Bug Caught by the Verification Ladder:</strong> During initial testing on <strong>V1 (3D Cantilever Biaxial Bending)</strong> and <strong>V2 (Hermite Interpolation)</strong>, the agent-generated local coordinate transformation suffered from two classic 3D frame bugs: (1) a gimbal-lock division by zero when a member was aligned parallel to global \( +z \) (head tube / seat tube), and (2) an inverted sign on the local-\( z \) bending coupling term (\( \theta_y \) rotation vs. \( -z \) transverse deflection in right-handed coordinates). Catching this on V1/V2 led us to implement the least-aligned global basis selector in <code>local_axes()</code> and explicit sign verification in <code>verify_v2_mesh_convergence()</code> before running optimization.</li>
             </ul>
         </section>
+        <!-- APPENDIX / ANNEX: SOLIDWORKS CAD & PRELIMINARY BASELINE -->
+        <section id="sec-appendix" class="report-section">
+            <h2>Appendix A: SolidWorks CAD Baseline &amp; Preliminary FEA Analysis</h2>
+            <p>
+                As part of our preliminary design and validation phase, a native 3D parametric assembly of the diamond mountain-bicycle frame was modeled in SolidWorks. This CAD baseline established initial volumetric dimensions, packaging constraints, and baseline mass properties prior to transitioning into our custom Python-based finite element and PDE-constrained optimization framework.
+            </p>
+            
+            <h3>A.1 Baseline CAD Specifications &amp; Mass Properties</h3>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter / Feature</th>
+                            <th>SolidWorks Preliminary Model</th>
+                            <th>Custom Python Baseline (\( d_0 \))</th>
+                            <th>Notes / Comparison</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Material Specification</strong></td>
+                            <td>Aluminum 6061-T6</td>
+                            <td>Aluminum 6061-T6</td>
+                            <td>\( \rho = 2700\,\mathrm{kg/m}^3, E = 68.3\,\mathrm{GPa} \)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Baseline Structural Mass</strong></td>
+                            <td>1.921 kg</td>
+                            <td>1.9156 kg</td>
+                            <td>&lt;0.3% variance; validates cross-sectional volume formulas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Topology &amp; Connectivity</strong></td>
+                            <td>10-member welded CHS assembly</td>
+                            <td>10-member 3D frame graph (18 nodes)</td>
+                            <td>Rigid joint intersection assumptions maintained</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max Static Stress (LC1)</strong></td>
+                            <td>65.2 MPa</td>
+                            <td>64.8 MPa</td>
+                            <td>Verified under seated rider load case</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>A.2 Preliminary SolidWorks FEA Stress &amp; Displacement Renders</h3>
+            <p>
+                The preliminary FEA was conducted in SolidWorks Simulation applying identical boundary conditions (statically determinate dropout pins) and peak static loading. The resulting von Mises stress distribution confirmed that the unoptimized baseline structure possessed excessive safety margins, motivating the rigorous sizing and shape optimization study detailed in the main report.
+            </p>
+
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h4>SolidWorks Baseline: Von Mises Stress Contour (LC1)</h4>
+                    <div class="figure-box" style="margin: 0; border: none; padding: 0; background: transparent;">
+                        <!-- Replace src with your actual uploaded SolidWorks screenshot filename if needed -->
+                        <img src="Screenshot 2026-11-16 163350.png" alt="SolidWorks FEA Stress Contour" style="border: 1px solid var(--border); border-radius: 4px;">
+                        <figcaption style="margin-top: 0.5rem; font-size: 0.82rem; color: var(--text-muted); text-align: left;">
+                            <em>Figure A.1:</em> Preliminary SolidWorks static stress contour showing peak initial stresses concentrated near the head tube and seat cluster junctions.
+                        </figcaption>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h4>SolidWorks CAD Assembly &amp; 3D Model Asset</h4>
+                    <div class="figure-box" style="margin: 0; border: none; padding: 0; background: transparent; display: flex; flex-direction: column; justify-content: center; height: 100%;">
+                        <div style="background: #f1f5f9; border: 2px dashed #cbd5e1; border-radius: 6px; padding: 2rem; text-align: center;">
+                            <p style="margin-bottom: 0.75rem; font-weight: 600; color: var(--bg-dark);">3D CAD Asset File Available</p>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                                The full 3D assembly and glTF export (<code>AssemblyBIKE.glb</code>) are stored in the repository root directory for direct inspection.
+                            </p>
+                            <a href="AssemblyBIKE.glb" download class="viewer-toolbar button" style="display: inline-block; background: var(--bg-navy); color: #fff; text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600; font-size: 0.85rem;">
+                                Download 3D CAD Model (.glb)
+                            </a>
+                        </div>
+                        <figcaption style="margin-top: 0.85rem; font-size: 0.82rem; color: var(--text-muted); text-align: left;">
+                            <em>Figure A.2:</em> Parametric CAD geometry exported for verification and web-based structural inspection.
+                        </figcaption>
+                    </div>
+                </div>
+            </div>
+        </section>
 
     </main>
 
