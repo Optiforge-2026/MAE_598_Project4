@@ -1293,39 +1293,58 @@
                 </table>
             </div>
 
-            <h3>A.2 Preliminary SolidWorks FEA Stress &amp; Displacement Renders</h3>
+            <h3>A.2 SolidWorks Simulation Renders (Boundary Conditions, Stress, Displacement &amp; Strain)</h3>
             <p>
-                The preliminary FEA was conducted in SolidWorks Simulation applying identical boundary conditions (statically determinate dropout pins) and peak static loading. The resulting von Mises stress distribution confirmed that the unoptimized baseline structure possessed excessive safety margins, motivating the rigorous sizing and shape optimization study detailed in the main report.
+                The preliminary FEA was conducted in SolidWorks Simulation applying statically determinate dropout pin fixtures and peak static loading. The resulting contour plots confirm that the unoptimized baseline structure possessed excessive safety margins, motivating our sizing and shape optimization study.
             </p>
 
             <div class="chart-grid">
                 <div class="chart-card">
-                    <h4>SolidWorks Baseline: Von Mises Stress Contour (LC1)</h4>
+                    <h4>1. Fixture Setup &amp; External Loads</h4>
                     <div class="figure-box" style="margin: 0; border: none; padding: 0; background: transparent;">
-                        <!-- Replace src with your actual uploaded SolidWorks screenshot filename if needed -->
-                        <img src="Screenshot 2026-11-16 163350.png" alt="SolidWorks FEA Stress Contour" style="border: 1px solid var(--border); border-radius: 4px;">
+                        <img src="Screenshot 2026-11-22 035526.png" alt="SolidWorks Fixtures and Loads" style="border: 1px solid var(--border); border-radius: 4px; width: 100%;">
                         <figcaption style="margin-top: 0.5rem; font-size: 0.82rem; color: var(--text-muted); text-align: left;">
-                            <em>Figure A.1:</em> Preliminary SolidWorks static stress contour showing peak initial stresses concentrated near the head tube and seat cluster junctions.
+                            <em>Figure A.1:</em> Dropout pin constraints (green) and $800\,\mathrm{N}$ seat load (purple).
                         </figcaption>
                     </div>
                 </div>
                 <div class="chart-card">
-                    <h4>SolidWorks CAD Assembly &amp; 3D Model Asset</h4>
-                    <div class="figure-box" style="margin: 0; border: none; padding: 0; background: transparent; display: flex; flex-direction: column; justify-content: center; height: 100%;">
-                        <div style="background: #f1f5f9; border: 2px dashed #cbd5e1; border-radius: 6px; padding: 2rem; text-align: center;">
-                            <p style="margin-bottom: 0.75rem; font-weight: 600; color: var(--bg-dark);">3D CAD Asset File Available</p>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
-                                The full 3D assembly and glTF export (<code>AssemblyBIKE.glb</code>) are stored in the repository root directory for direct inspection.
-                            </p>
-                            <a href="AssemblyBIKE.glb" download class="viewer-toolbar button" style="display: inline-block; background: var(--bg-navy); color: #fff; text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600; font-size: 0.85rem;">
-                                Download 3D CAD Model (.glb)
-                            </a>
-                        </div>
-                        <figcaption style="margin-top: 0.85rem; font-size: 0.82rem; color: var(--text-muted); text-align: left;">
-                            <em>Figure A.2:</em> Parametric CAD geometry exported for verification and web-based structural inspection.
+                    <h4>2. Von Mises Stress Distribution</h4>
+                    <div class="figure-box" style="margin: 0; border: none; padding: 0; background: transparent;">
+                        <img src="Screenshot 2026-11-22 035701.png" alt="SolidWorks Von Mises Stress" style="border: 1px solid var(--border); border-radius: 4px; width: 100%;">
+                        <figcaption style="margin-top: 0.5rem; font-size: 0.82rem; color: var(--text-muted); text-align: left;">
+                            <em>Figure A.2:</em> Static nodal von Mises stress utilization contour showing low initial stress.
                         </figcaption>
                     </div>
                 </div>
+                <div class="chart-card">
+                    <h4>3. Static Displacement (URES)</h4>
+                    <div class="figure-box" style="margin: 0; border: none; padding: 0; background: transparent;">
+                        <img src="Screenshot 2026-11-22 043011.png" alt="SolidWorks Displacement" style="border: 1px solid var(--border); border-radius: 4px; width: 100%;">
+                        <figcaption style="margin-top: 0.5rem; font-size: 0.82rem; color: var(--text-muted); text-align: left;">
+                            <em>Figure A.3:</em> Resultant displacement contour under static loading.
+                        </figcaption>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h4>4. Static Strain (ESTRN)</h4>
+                    <div class="figure-box" style="margin: 0; border: none; padding: 0; background: transparent;">
+                        <img src="Screenshot 2026-11-22 043149.png" alt="SolidWorks Strain" style="border: 1px solid var(--border); border-radius: 4px; width: 100%;">
+                        <figcaption style="margin-top: 0.5rem; font-size: 0.82rem; color: var(--text-muted); text-align: left;">
+                            <em>Figure A.4:</em> Static strain contour highlighting frame compliance.
+                        </figcaption>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; background: #f1f5f9; border: 2px dashed #cbd5e1; border-radius: 6px; padding: 1.5rem; text-align: center;">
+                <p style="margin-bottom: 0.75rem; font-weight: 600; color: var(--bg-dark);">3D CAD Model Asset Available</p>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                    The full 3D assembly and glTF export (<code>AssemblyBIKE.glb</code>) are stored in the repository root directory for direct inspection.
+                </p>
+                <a href="AssemblyBIKE.glb" download class="viewer-toolbar button" style="display: inline-block; background: var(--bg-navy); color: #fff; text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600; font-size: 0.85rem;">
+                    Download 3D CAD Model (.glb)
+                </a>
             </div>
         </section>
 
